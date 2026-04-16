@@ -17,8 +17,10 @@ Route::get('/', function () {
 })->name('home');
 
 // Admin Panel
-Route::get('admin-dashboard', function () {
-    $kegiatan = Kegiatan::get();
-    return view('admin.dashboard', compact('kegiatan'));
-})->name('admin-dashboard');
-Route::resource('kegiatan', KegiatanController::class);
+Route::middleware('auth')->group(function () {
+    Route::get('admin-dashboard', function () {
+        $kegiatan = Kegiatan::get();
+        return view('admin.dashboard', compact('kegiatan'));
+    })->name('admin-dashboard');
+    Route::resource('kegiatan', KegiatanController::class);
+});
